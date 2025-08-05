@@ -21,6 +21,10 @@
 #include "ScreenManager.h"
 #endif
 #include "led_strip.h"
+#include "driver/ledc.h"
+
+
+#include <iostream>
 
 static const char TAG[] = "LEDWidget";
 
@@ -29,7 +33,7 @@ void LEDWidget::Init(void)
     mState      = false;
     mBrightness = UINT8_MAX;
 
-#if CONFIG_LED_TYPE_RMT
+#if 0//CONFIG_LED_TYPE_RMT
     rmt_config_t config             = RMT_DEFAULT_CONFIG_TX((gpio_num_t) CONFIG_LED_GPIO, (rmt_channel_t) CONFIG_LED_RMT_CHANNEL);
     led_strip_config_t strip_config = LED_STRIP_DEFAULT_CONFIG(1, (led_strip_dev_t) config.channel);
 
@@ -41,12 +45,12 @@ void LEDWidget::Init(void)
     mHue        = 0;
     mSaturation = 0;
 #else
-    mGPIONum                       = (gpio_num_t) CONFIG_LED_GPIO;
+    mGPIONum                       = (gpio_num_t)GPIO_NUM_1; //CONFIG_LED_GPIO;
     ledc_timer_config_t ledc_timer = {
         .speed_mode      = LEDC_LOW_SPEED_MODE, // timer mode
         .duty_resolution = LEDC_TIMER_8_BIT,    // resolution of PWM duty
         .timer_num       = LEDC_TIMER_1,        // timer index
-        .freq_hz         = 5000,                // frequency of PWM signal
+        .freq_hz         = 2000,                // frequency of PWM signal
         .clk_cfg         = LEDC_AUTO_CLK,       // Auto select the source clock
     };
     ledc_timer_config(&ledc_timer);
@@ -103,7 +107,7 @@ bool LEDWidget::IsTurnedOn()
     return this->mState;
 }
 
-#if CONFIG_LED_TYPE_RMT
+#if 0// CONFIG_LED_TYPE_RMT
 void LEDWidget::SetColor(uint8_t Hue, uint8_t Saturation)
 {
     if (Hue == mHue && Saturation == mSaturation)
@@ -120,7 +124,7 @@ void LEDWidget::DoSet(void)
 {
     uint8_t brightness = mState ? mBrightness : 0;
 
-#if CONFIG_LED_TYPE_RMT
+#if 0//CONFIG_LED_TYPE_RMT
     if (mStrip)
     {
         HsvColor_t hsv = { mHue, mSaturation, brightness };

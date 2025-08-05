@@ -52,7 +52,7 @@ private:
     bool mState;
     uint8_t mBrightness;
 
-#if CONFIG_LED_TYPE_RMT
+#if 0//CONFIG_LED_TYPE_RMT
     uint8_t mHue;
     uint8_t mSaturation;
     led_strip_t * mStrip;

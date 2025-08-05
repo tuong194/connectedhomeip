@@ -54,7 +54,7 @@ void CHIPDeviceManager::CommonDeviceEventHandler(const ChipDeviceEvent * event, 
 /**
  *
  */
-CHIP_ERROR CHIPDeviceManager::Init(CHIPDeviceManagerCallbacks * cb)
+CHIP_ERROR CHIPDeviceManager::Init(CHIPDeviceManagerCallbacks * cb)  // RD_NOTE init chip device manager
 {
     mCB                              = cb;
     RendezvousInformationFlags flags = RendezvousInformationFlags(CONFIG_RENDEZVOUS_MODE);
@@ -63,10 +63,13 @@ CHIP_ERROR CHIPDeviceManager::Init(CHIPDeviceManagerCallbacks * cb)
 
     // Initialize the CHIP stack.
     ReturnErrorOnFailure(PlatformMgr().InitChipStack());
+    // printf("\n\n\n =================>>>>>>> :%d >>>>>\n\n\n\n\n", CONFIG_RENDEZVOUS_MODE);
+    // flags.Clear(RendezvousInformationFlag::kBLE);
 
     if (flags.Has(RendezvousInformationFlag::kBLE))
     {
-        ConnectivityMgr().SetBLEAdvertisingEnabled(true);
+        
+        ConnectivityMgr().SetBLEAdvertisingEnabled(true);   // RD_NOTE: init BLE adv
     }
     else if (flags.Has(RendezvousInformationFlag::kSoftAP))
     {

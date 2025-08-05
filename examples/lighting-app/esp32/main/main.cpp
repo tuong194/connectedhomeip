@@ -70,6 +70,9 @@
 #include <tracing/registry.h>
 #endif
 
+#include "rd_wifi.h"
+#include "wifi_prov_mgr.h"
+
 using namespace ::chip;
 using namespace ::chip::Credentials;
 using namespace ::chip::DeviceManager;
@@ -120,7 +123,7 @@ chip::Credentials::DeviceAttestationCredentialsProvider * get_dac_provider(void)
     return &sFactoryDataProvider;
 #else  // EXAMPLE_DAC_PROVIDER
     return chip::Credentials::Examples::GetExampleDACProvider();
-#endif
+#endif 
 }
 
 } // namespace
@@ -195,7 +198,7 @@ extern "C" void app_main()
     DeviceLayer::SetDeviceInfoProvider(&gExampleDeviceInfoProvider);
 
     CHIPDeviceManager & deviceMgr = CHIPDeviceManager::GetInstance();
-    CHIP_ERROR error              = deviceMgr.Init(&EchoCallbacks);
+    CHIP_ERROR error              = deviceMgr.Init(&EchoCallbacks); //callback
     if (error != CHIP_NO_ERROR)
     {
         ESP_LOGE(TAG, "device.Init() failed: %s", ErrorStr(error));
@@ -219,4 +222,20 @@ extern "C" void app_main()
     {
         ESP_LOGE(TAG, "GetAppTask().StartAppTask() failed : %s", ErrorStr(error));
     }
+
+   RD_WIFI::config_wifi_sta(ESP_WIFI_SSID, ESP_WIFI_PASS);
+   // wifi_prov_init(0);
+
+// Internal::DeviceNetworkInfo netInfo;
+// memset(&netInfo, 0, sizeof(netInfo));
+
+// strncpy(netInfo.WiFiSSID, "DigitalR&D", sizeof(netInfo.WiFiSSID));
+// memcpy(netInfo.WiFiKey, "DigitalRD@2804", strlen("DigitalRD@2804"));
+// netInfo.WiFiKeyLen = strlen("DigitalRD@2804");
+// netInfo.WiFiSecurityType = WiFiAuthSecurityType::kWiFiSecurityType_WPA2Personal;
+
+// ESP32Utils::SetWiFiStationProvision(netInfo);
+// ESP32Utils::EnableStationMode();
+// esp_wifi_connect();  
+
 }

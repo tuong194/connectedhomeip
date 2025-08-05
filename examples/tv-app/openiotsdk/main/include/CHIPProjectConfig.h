@@ -18,7 +18,7 @@
 
 #pragma once
 
-#define CHIP_DEVICE_CONFIG_ENABLE_WIFI_STATION 0
+#define CHIP_DEVICE_CONFIG_ENABLE_WIFI_STATION 0 // RD_NOTE enable wifi sta
 #define CHIP_DEVICE_CONFIG_ENABLE_WIFI_AP 0
 
 // Use a default pairing code if one hasn't been provisioned in flash.

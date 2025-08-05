@@ -50,6 +50,7 @@
 #endif // MATTER_DM_PLUGIN_COLOR_CONTROL_SERVER_TEMP
 
 #include <assert.h>
+#include <iostream>
 
 using namespace chip;
 using namespace chip::app;
@@ -682,8 +683,10 @@ Status MoveToLevel(EndpointId endpointId, const Commands::MoveToLevel::Decodable
     auto & optionsMask     = commandData.optionsMask;
     auto & optionsOverride = commandData.optionsOverride;
 
+
     if (transitionTime.IsNull())
     {
+
         ChipLogProgress(Zcl, "%s MOVE_TO_LEVEL %x null %x %x", "RX level-control:", level, optionsMask.Raw(),
                         optionsOverride.Raw());
     }
@@ -719,6 +722,9 @@ bool emberAfLevelControlClusterMoveToLevelWithOnOffCallback(CommandHandler * com
     auto & transitionTime  = commandData.transitionTime;
     auto & optionsMask     = commandData.optionsMask;
     auto & optionsOverride = commandData.optionsOverride;
+
+    // RD_NOTE: add log level control
+    printf("MOVE_TO_LEVEL to %d\n", level);
 
     if (transitionTime.IsNull())
     {
@@ -908,6 +914,15 @@ static Status moveToLevelHandler(EndpointId endpoint, CommandId commandId, uint8
     }
 
     state->commandId = commandId;
+    
+
+    // RD_NOTE: edit log moveToLevelHandler
+    // state->minLevel = 0;
+    // state->maxLevel = 255;
+
+    std::cout<<"\nMove to level from " << (int)currentLevel.Value() << " to " << (int)level << std::endl;
+    std::cout<<"min level: " << (int)state->minLevel <<std::endl;
+    std::cout<<"max level: " << (int)state->maxLevel <<std::endl <<std::endl;;
 
     // Move To Level commands cause the device to move from its current level to
     // the specified level at the specified rate.

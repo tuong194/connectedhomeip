@@ -311,7 +311,7 @@ CHIP_ERROR Server::Init(const ServerInitParams & initParams)
     app::DnssdServer::Instance().SetICDManager(&mICDManager);
 #endif // CHIP_CONFIG_ENABLE_ICD_SERVER
 
-    if (GetFabricTable().FabricCount() != 0)
+    if (GetFabricTable().FabricCount() != 0) // RD_NOTE: check commissioned
     {
         // The device is already commissioned, proactively disable BLE advertisement.
         ChipLogProgress(AppServer, "Fabric already commissioned. Disabling BLE advertisement");
@@ -322,7 +322,15 @@ CHIP_ERROR Server::Init(const ServerInitParams & initParams)
     else
     {
 #if CHIP_DEVICE_CONFIG_ENABLE_PAIRING_AUTOSTART
-        SuccessOrExit(err = mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.discoveryTimeout));
+        // SuccessOrExit(err = mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.discoveryTimeout));
+
+        // RD_NOTE: edit OpenBasicCommissioningWindow, ko dung BLE
+        printf(">>> kDnssdOnly \n");
+        err = mCommissioningWindowManager.OpenBasicCommissioningWindow(initParams.discoveryTimeout, chip::CommissioningWindowAdvertisement::kDnssdOnly); 
+        if (err != CHIP_NO_ERROR)
+        {
+            goto exit;
+        }
 #endif
     }
 

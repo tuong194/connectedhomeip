@@ -1233,7 +1233,7 @@ static_assert(CHIP_DEVICE_CONFIG_BLE_EXT_ADVERTISING_INTERVAL_MIN <= CHIP_DEVICE
  *   Test Spake2p passcode to use if actual passcode value is not provisioned in the device memory.
  */
 #ifndef CHIP_DEVICE_CONFIG_USE_TEST_SETUP_PIN_CODE
-#define CHIP_DEVICE_CONFIG_USE_TEST_SETUP_PIN_CODE 20202021
+#define CHIP_DEVICE_CONFIG_USE_TEST_SETUP_PIN_CODE 20202021 //RD_NOTE: chip device pin code config default
 #endif
 
 /**

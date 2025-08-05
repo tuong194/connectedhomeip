@@ -321,10 +321,11 @@ CHIP_ERROR CommissioningWindowManager::OpenBasicCommissioningWindow(Seconds32 co
 {
     RestoreDiscriminator();
 
+//RD_NODE: set ble pair
 #if CONFIG_NETWORK_LAYER_BLE
     // Enable BLE advertisements if commissioning window is to be opened on all supported
     // transports, and BLE is supported on the current device.
-    SetBLE(advertisementMode == chip::CommissioningWindowAdvertisement::kAllSupported);
+    SetBLE(advertisementMode == chip::CommissioningWindowAdvertisement::kAllSupported); 
 #else
     SetBLE(false);
 #endif // CONFIG_NETWORK_LAYER_BLE
@@ -465,9 +466,12 @@ CHIP_ERROR CommissioningWindowManager::StartAdvertisement()
     DeviceLayer::ConfigurationMgr().NotifyOfAdvertisementStart();
 #endif
 
+// RD_NODE: config enable BLE adv pairing
 #if CONFIG_NETWORK_LAYER_BLE
     if (mIsBLE)
     {
+        printf("\n\n =================>>>>>>> ADV BLE >>>>>\n\n"); 
+        //CHIP_ERROR err = chip::DeviceLayer::ConnectivityMgr().SetBLEAdvertisingEnabled(false); 
         CHIP_ERROR err = chip::DeviceLayer::ConnectivityMgr().SetBLEAdvertisingEnabled(true);
         // BLE advertising may just not be supported.  That should not prevent
         // us from opening a commissioning window and advertising over IP.
@@ -477,6 +481,9 @@ CHIP_ERROR CommissioningWindowManager::StartAdvertisement()
             err = CHIP_NO_ERROR;
         }
         ReturnErrorOnFailure(err);
+    }else{// RD_NODE: them doan nay
+        printf("\n\n =================>>>>>>> no BLE hehehe>>>>>\n\n"); 
+
     }
 #endif // CONFIG_NETWORK_LAYER_BLE
 

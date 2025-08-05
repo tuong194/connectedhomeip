@@ -105,9 +105,10 @@ class TC_MCORE_FS_1_5(MatterBaseTest):
 
         self.th_server_port = th_server_port
         # These are default testing values.
+        # RD_NOTE code pairing
         self.th_server_setup_params = _SetupParameters(
             setup_qr_code="MT:-24J0AFN00KA0648G00",
-            manual_code=34970112332,
+            manual_code=34970112332,  
             discriminator=3840,
             passcode=20202021)
 

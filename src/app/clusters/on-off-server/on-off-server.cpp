@@ -377,6 +377,9 @@ Status OnOffServer::setOnOffValue(chip::EndpointId endpoint, chip::CommandId com
     if ((!currentValue && command == Commands::Off::Id) || (currentValue && command == Commands::On::Id))
     {
         ChipLogProgress(Zcl, "Endpoint %x On/off already set to new value", endpoint);
+        // RD_NOTE: add log on/off cmd
+        printf("CMD: %s, stt: %x\n",command == Commands::On::Id ? "ON" : "OFF" ,currentValue);
+
         return Status::Success;
     }
 
@@ -384,6 +387,8 @@ Status OnOffServer::setOnOffValue(chip::EndpointId endpoint, chip::CommandId com
     // so we need to swap the value
     newValue = !currentValue;
     ChipLogProgress(Zcl, "Toggle ep%x on/off from state %x to %x", endpoint, currentValue, newValue);
+    // RD_NOTE: add log toggle cmd
+    printf("CMD Toggle onoff from %x to %x\n",currentValue, newValue);
 
     // the sequence of updating on/off attribute and kick off level change effect should
     // be depend on whether we are turning on or off. If we are turning on the light, we
@@ -588,6 +593,7 @@ Status OnOffServer::getOnOffValueForStartUp(chip::EndpointId endpoint, bool & on
     return Status::Success;
 }
 
+//RD_NOTE: on/off/toggle cmd
 bool OnOffServer::offCommand(app::CommandHandler * commandObj, const app::ConcreteCommandPath & commandPath)
 {
     MATTER_TRACE_SCOPE("OffCommand", "OnOff");
